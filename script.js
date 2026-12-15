@@ -1,152 +1,100 @@
+// 1. Mobile menu toggle
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
 
-// ======================================
-// AMRUTHA VARSHINI - PORTFOLIO JAVASCRIPT
-// ======================================
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  console.log("Menu toggled:", isOpen);});
 
-// 1. Smooth scrolling for navigation links
-
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', function (event) {
-        const target = document.querySelector(this.getAttribute('href'));
-
-        if (target) {
-            event.preventDefault();
-
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
+  // Close menu after clicking a link on mobile
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
     });
-});
-
-
-// 2. Scroll reveal animation
-
-const revealElements = document.querySelectorAll(
-    '.section-heading, .about-grid, .skill-card, .project-card, .contact-content'
-);
-
-revealElements.forEach(element => {
-    element.classList.add('reveal');
-});
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            observer.unobserve(entry.target);
-        }
-    });
-}, {
-    threshold: 0.15
-});
-
-revealElements.forEach(element => {
-    observer.observe(element);
-});
-
-
-// 3. Typing animation
-
-const typingText = document.querySelector('.hero h2');
-
-if (typingText) {
-    const messages = [
-        'Building ideas into meaningful digital experiences.',
-        'Learning. Creating. Growing.',
-        'Passionate about technology and innovation.'
-    ];
-
-    let messageIndex = 0;
-    let characterIndex = 0;
-    let deleting = false;
-
-    function typeEffect() {
-        const currentMessage = messages[messageIndex];
-
-        if (!deleting) {
-            typingText.textContent =
-                currentMessage.substring(0, characterIndex + 1);
-
-            characterIndex++;
-
-            if (characterIndex === currentMessage.length) {
-                deleting = true;
-                setTimeout(typeEffect, 1500);
-                return;
-            }
-        } else {
-            typingText.textContent =
-                currentMessage.substring(0, characterIndex - 1);
-
-            characterIndex--;
-
-            if (characterIndex === 0) {
-                deleting = false;
-                messageIndex = (messageIndex + 1) % messages.length;
-            }
-        }
-
-        setTimeout(typeEffect, deleting ? 35 : 65);
-    }
-
-    typeEffect();
+  });
 }
 
+// 2. Projects data array
+const projects = [
+  {
+    number: "01",
+    visualClass: "canteen-visual",
+    symbol: "☕",
+    bannerTitle: "SMART CANTEEN",
+    caption: "A smarter way to order.",
+    category: "WEB DEVELOPMENT",
+    title: "Smart Canteen Management System",
+    description:
+      "A responsive digital canteen platform that makes food discovery and ordering easier for college students through an interactive menu and ordering experience.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    link: "https://amruthapeddu36-maker.github.io/Smart-Canteen-Management-System/"
+  },
+  {
+    number: "02",
+    visualClass: "planner-visual",
+    symbol: "✎",
+    bannerTitle: "STUDY PLANNER",
+    caption: "Plan. Track. Achieve.",
+    category: "C++ DEVELOPMENT",
+    title: "Student Study Planner & Progress Tracker",
+    description:
+      "A terminal-based C++ application that helps students organize subjects, set study goals, record completed hours and monitor progress using visual console progress bars.",
+    tags: ["C++", "Arrays", "Functions"],
+    link: "https://amruthapeddu36-maker.github.io/Student-Study--Planner-Tracker/"
+  },
+  {
+    number: "03",
+    visualClass: "plant-visual",
+    symbol: "❀",
+    bannerTitle: "DIGITAL PLANT TRACKER",
+    caption: "Growing greener habits.",
+    category: "WEB DEVELOPMENT",
+    title: "Digital Plant Tracker",
+    description:
+      "A simple and responsive plant-care application that helps users manage their plants, track watering schedules and organize daily plant-maintenance routines.",
+    tags: ["HTML5", "CSS3", "JavaScript"],
+    link: "https://amruthapeddu36-maker.github.io/Plant-Care-Tracker/"
+  }
+];
 
-// 4. Active navigation highlighting
+// 3. Render project cards into #projects-container
+const projectsContainer = document.querySelector("#projects-container");
 
-const sections = document.querySelectorAll('main section[id]');
-const navLinks = document.querySelectorAll('.navbar nav a[href^="#"]');
+function renderProjects(projectList) {
+  if (!projectsContainer) return;
 
-const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            navLinks.forEach(link => {
-                link.classList.remove('active-link');
+  projectsContainer.innerHTML = projectList
+    .map(
+      (project) => `
+        <article class="project-card">
+          <div class="project-visual ${project.visualClass}">
+            <span class="project-number">${project.number}</span>
+            <div class="visual-symbol">${project.symbol}</div>
+            <p>${project.bannerTitle}</p>
+            <span class="visual-caption">${project.caption}</span>
+          </div>
 
-                if (link.getAttribute('href') ===
-                    '#' + entry.target.id) {
-                    link.classList.add('active-link');
-                }
-            });
-        }
-    });
-}, {
-    threshold: 0.35
-});
+          <div class="project-info">
+            <span class="project-category">${project.category}</span>
+            <h3>${project.title}</h3>
+            <p>${project.description}</p>
 
-sections.forEach(section => {
-    sectionObserver.observe(section);
-});
+            <div class="project-tags">
+              ${project.tags.map((tag) => `<span>${tag}</span>`).join("")}
+            </div>
 
+            <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="project-link">
+              Explore Project <span>↗️</span>
+            </a>
+          </div>
+        </article>
+      `
+    )
+    .join("");
+}
 
-// 5. Back to top button visibility
+renderProjects(projects);
 
-const backTop = document.querySelector('.back-top');
-
-window.addEventListener('scroll', () => {
-    if (backTop) {
-        backTop.style.opacity = window.scrollY > 300 ? '1' : '0.5';
-    }
-});
-
-
-// 6. Project card interaction
-
-const projectCards = document.querySelectorAll('.project-card');
-
-projectCards.forEach(card => {
-    card.addEventListener('mouseenter', () => {
-        card.style.transition = 'transform 0.3s ease';
-    });
-});
-
-
-// 7. Welcome message in console
-
-console.log(
-    '%c Welcome to Amrutha Varshini Portfolio! ',
-    'background: #e8d8ca; color: #765b4d; padding: 10px; font-size: 16px;'
-);
