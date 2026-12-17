@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,13 +16,18 @@
     <!-- Navigation -->
     <header class="navbar">
         <a href="#home" class="logo">AV<span>.</span></a>
+        <button id="theme-toggle" aria-label="Toggle dark mode">Dark Mode</button>
 
-        <nav>
+        <button type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+            ☰
+        </button>
+
+        <nav class="nav-links">
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
-            <a href="#contact" class="nav-contact">Let's Connect ↗</a>
+            <a href="#contact" class="nav-contact">Let's Connect ↗️</a>
         </nav>
     </header>
 
@@ -54,14 +58,14 @@
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#projects" class="primary-btn">Explore My Work ↗</a>
+                    <a href="#projects" class="primary-btn">Explore My Work ↗️</a>
                     <a href="#contact" class="secondary-btn">Get In Touch</a>
                 </div>
 
                 <div class="social-links">
-                    <a href="https://github.com/amruthapeddu36-maker" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <a href="https://github.com/amruthapeddu36-maker" target="_blank" rel="noopener noreferrer">GitHub ↗️</a>
                     <span>•</span>
-                    <a href="https://www.linkedin.com/in/amrutha-varshini-peddu-23b1ab405/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                    <a href="https://www.linkedin.com/in/amrutha-varshini-peddu-23b1ab405/" target="_blank" rel="noopener noreferrer">LinkedIn ↗️</a>
                 </div>
             </div>
 
@@ -179,8 +183,12 @@
 
             </div>
         </section>
-
+    <section id="github-section">
+  <h2>GitHub Repositories</h2>
+  <div id="github-repos"></div>
+</section>
         <!-- Projects Section -->
+
         <section class="projects section-padding" id="projects">
             <div class="section-label">03 — SELECTED WORK</div>
 
@@ -190,114 +198,14 @@
                 <p>Small ideas, practical solutions and continuous learning.</p>
             </div>
 
-            <div class="projects-grid">
-
-                <!-- Project 1 -->
-                <article class="project-card">
-                    <div class="project-visual canteen-visual">
-                        <span class="project-number">01</span>
-                        <div class="visual-symbol">☕</div>
-                        <p>SMART CANTEEN</p>
-                        <span class="visual-caption">A smarter way to order.</span>
-                    </div>
-
-                    <div class="project-info">
-                        <span class="project-category">WEB DEVELOPMENT</span>
-                        <h3>Smart Canteen Management System</h3>
-
-                        <p>
-                            A responsive digital canteen platform that makes
-                            food discovery and ordering easier for college
-                            students through an interactive menu and ordering
-                            experience.
-                        </p>
-
-                        <div class="project-tags">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                        </div>
-
-                        <a href="https://amruthapeddu36-maker.github.io/Smart-Canteen-Management-System/"
-                           target="_blank" rel="noopener noreferrer" class="project-link">
-                            Explore Project <span>↗</span>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Project 2 -->
-                <article class="project-card">
-                    <div class="project-visual planner-visual">
-                        <span class="project-number">02</span>
-                        <div class="visual-symbol">✎</div>
-                        <p>STUDY PLANNER</p>
-                        <span class="visual-caption">Plan. Track. Achieve.</span>
-                    </div>
-
-                    <div class="project-info">
-                        <span class="project-category">C++ DEVELOPMENT</span>
-                        <h3>Student Study Planner & Progress Tracker</h3>
-
-                        <p>
-                            A terminal-based C++ application that helps
-                            students organize subjects, set study goals,
-                            record completed hours and monitor progress
-                            using visual console progress bars.
-                        </p>
-
-                        <div class="project-tags">
-                            <span>C++</span>
-                            <span>Arrays</span>
-                            <span>Functions</span>
-                        </div>
-
-                        <a href="https://amruthapeddu36-maker.github.io/Student-Study--Planner-Tracker/"
-                           target="_blank" rel="noopener noreferrer" class="project-link">
-                            Explore Project <span>↗</span>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Project 3 -->
-                <article class="project-card">
-                    <div class="project-visual plant-visual">
-                        <span class="project-number">03</span>
-                        <div class="visual-symbol">❀</div>
-                        <p>DIGITAL PLANT TRACKER</p>
-                        <span class="visual-caption">Growing greener habits.</span>
-                    </div>
-
-                    <div class="project-info">
-                        <span class="project-category">WEB DEVELOPMENT</span>
-                        <h3>Digital Plant Tracker</h3>
-
-                        <p>
-                            A simple and responsive plant-care application
-                            that helps users manage their plants, track
-                            watering schedules and organize daily
-                            plant-maintenance routines.
-                        </p>
-
-                        <div class="project-tags">
-                            <span>HTML5</span>
-                            <span>CSS3</span>
-                            <span>JavaScript</span>
-                        </div>
-
-                        <a href="https://amruthapeddu36-maker.github.io/Plant-Care-Tracker/"
-                           target="_blank" rel="noopener noreferrer" class="project-link">
-                            Explore Project <span>↗</span>
-                        </a>
-                    </div>
-                </article>
-
-            </div>
+            <!-- Populated dynamically by script.js from the projects array -->
+            <div id="projects-container" class="projects-grid"></div>
 
             <div class="github-note">
                 <p>Want to explore more of my work?</p>
                 <a href="https://github.com/amruthapeddu36-maker"
                    target="_blank" rel="noopener noreferrer">
-                    Visit My GitHub Profile ↗
+                    Visit My GitHub Profile ↗️
                 </a>
             </div>
         </section>
@@ -333,7 +241,7 @@
                         <span>LINKEDIN</span>
                         <a href="https://www.linkedin.com/in/amrutha-varshini-peddu-23b1ab405/"
                            target="_blank" rel="noopener noreferrer">
-                            Connect with me ↗
+                            Connect with me ↗️
                         </a>
                     </div>
 
@@ -341,13 +249,35 @@
                         <span>GITHUB</span>
                         <a href="https://github.com/amruthapeddu36-maker"
                            target="_blank" rel="noopener noreferrer">
-                            Explore my repositories ↗
+                            Explore my repositories ↗️
                         </a>
                     </div>
                 </div>
             </div>
         </section>
+ <section id="contact" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">Contact Me</h2>
 
+  <form id="contact-form" novalidate>
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Your name" required />
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required />
+    </div>
+
+    <div class="form-group">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
+    </div>
+
+    <button type="submit">Send Message</button>
+    <p id="form-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
     </main>
 
     <!-- Footer -->
@@ -357,5 +287,7 @@
         <a href="#home" class="back-top">BACK TO TOP ↑</a>
     </footer>
 
+
+    <script src="script.js" defer></script>
 </body>
 </html>
