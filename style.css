@@ -895,3 +895,245 @@ footer p {
 .open {
     display: flex !important;
 }
+/* GitHub Section Container */
+#github-section {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+#github-section h2 {
+  font-size: 2rem;
+  color: #3e2f26;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Grid Layout for Cards */
+#github-repos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* Individual Repository Card */
+.repo-card {
+  background: #fdfaf6;
+  border: 1px solid #e6d8cc;
+  border-radius: 10px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.repo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(62, 47, 38, 0.1);
+}
+
+.repo-card h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+  color: #3e2f26;
+}
+
+.repo-card p {
+  margin: 0 0 1rem 0;
+  font-size: 0.95rem;
+  color: #6b584c;
+  line-height: 1.5;
+}
+
+.repo-card span {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #8c6a53;
+  background-color: #f0e6dc;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  align-self: flex-start;
+}
+
+.repo-card a {
+  align-self: flex-start;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #3e2f26;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.repo-card a:hover {
+  color: #8c6a53;
+}
+#github-repos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background-color: #fdf8f4;
+  border: 1px solid #e6d5c7;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(74, 44, 24, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.repo-card:hover {
+  transform: translateY(-4px);
+  border-color: #c89d7c;
+  box-shadow: 0 10px 22px rgba(74, 44, 24, 0.12);
+}
+
+.repo-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #3b2314;
+}
+
+.repo-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #6b4c3b;
+  flex-grow: 1;
+}
+
+.repo-card span {
+  align-self: flex-start;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #5c3822;
+  background-color: #f3e5d8;
+  border-radius: 999px;
+}
+
+.repo-card a {
+  align-self: flex-start;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #7c4727;
+  transition: color 0.2s ease;
+}
+
+.repo-card a:hover {
+  color: #3b2314;
+  text-decoration: underline;
+}
+/* Toggle button styling */
+#theme-toggle {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #3b2314;
+  background-color: #f3e5d8;
+  border: 1px solid #c89d7c;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#theme-toggle:hover {
+  background-color: #e6d5c7;
+}
+
+/* Dark mode styles */
+body.dark-mode {
+  background-color: #1e1612;
+  color: #f5ebe0;
+}
+/* Dark mode theme & background variables */
+:root {
+  --bg-page: #ffffff;
+  --bg-surface: #f5f7fa;
+  --text-primary: #111827;
+}
+
+body.dark-mode {
+  --bg-page: #0f172a;
+  --bg-surface: #1e293b;
+  --text-primary: #f8fafc;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+body.dark-mode,
+body.dark-mode html,
+body.dark-mode .main,
+body.dark-mode section,
+body.dark-mode header,
+body.dark-mode footer {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+#contact {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 0.65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+#contact-form button {
+  padding: 0.7rem 1.4rem;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#contact-form button:hover {
+  background-color: #1d4ed8;
+}
+
+#form-status {
+  margin-top: 0.75rem;
+  font-weight: 500;
+}
+
+/* Dark mode support */
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea {
+  background-color: #1e293b;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
