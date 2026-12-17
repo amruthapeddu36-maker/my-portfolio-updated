@@ -95,6 +95,81 @@ function renderProjects(projectList) {
     )
     .join("");
 }
+ async function loadGitHubRepos() {
 
-renderProjects(projects);
+  const url = "https://api.github.com/users/amruthapeddu36-maker/repos";
 
+  try {function renderGitHubRepos(repos) {
+  const container = document.getElementById("github-repos");
+  if (!container) return;
+
+  container.innerHTML = repos
+    .map(
+      (repo) => `
+      <div class="repo-card">
+        <h3>${repo.name}</h3>
+        <p>${repo.description || "No description provided."}</p>
+        <span>${repo.language || "Code"}</span>
+        <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+    `
+    )
+    .join("");
+}
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`GitHub API error: ${response.status}`);
+    }
+    const repos = await response.json();
+    console.log("GitHub Repositories:", repos);
+    renderGitHubRepos(repos);
+    return repos;
+  } catch (error) {
+    console.error("Failed to fetch repositories:", error);
+  }
+}
+
+loadGitHubRepos();
+const themeToggle = document.getElementById("theme-toggle");
+
+// Apply saved theme on page load
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark-mode");
+  themeToggle.textContent = "Light Mode";
+}
+
+// Toggle theme and save preference
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+  const isDark = document.body.classList.contains("dark-mode");
+
+  themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+});
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if (!name || !email || !message) {
+    formStatus.textContent = "Please fill out all fields.";
+    formStatus.style.color = "#ef4444";
+    return;
+  }
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(email)) {
+    formStatus.textContent = "Please enter a valid email address.";
+    formStatus.style.color = "#ef4444";
+    return;
+  }
+
+  formStatus.textContent = "Message sent successfully!";
+  formStatus.style.color = "#22c55e";
+  contactForm.reset();
+});
